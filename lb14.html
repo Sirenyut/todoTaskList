@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todolist - Список дел</title>
+    <link rel="stylesheet" href="lb13.css">
+</head>
+
+<body class="page">
+    <h1 class="title">Список дел северного судьи</h1>
+
+    <div class="content">
+        <div class="row-1">
+            <section class="picture xiao">
+                <img class="picture__img" src="xiao.jpg">
+            </section>
+            <section class="calendar">
+                <div class="look-calendar">
+                    
+                        <table id="calendar">
+                            <thead>
+                                <tr>
+                                    <td><b>‹</b>
+                                    <td colspan="5">
+                                    <td><b>›</b>
+                                <tr class="dn">
+                                    <td>Пн
+                                    <td>Вт
+                                    <td>Ср
+                                    <td>Чт
+                                    <td>Пт
+                                    <td>Сб
+                                    <td>Вс
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="main">
+            <div class="sudoku">
+        <h2 class="sudoku__title">Игра Судоку</h2>
+        <h3 class="sudoku__title">Если гоподин хоу выиграет - скидка три золотых и неболльшой подарочек</h3>
+        
+        <div class="sudoku__controls">
+            <button class="sudoku__button sudoku__button_new" type="button">Новая игра</button>
+            <button class="sudoku__button sudoku__button_check" type="button">Проверить</button>
+            <button class="sudoku__button sudoku__button_solution" type="button" style="display: none;">Решение</button>
+        </div>
+        
+        <div class="sudoku__board-container">
+            <table class="sudoku__board">
+                <tbody class="sudoku__body">
+         
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="sudoku__message"></div>
+    </div>
+        </section>
+
+        <div class="row-3">
+            <section class="filter">
+                <div class="filter__buttons">
+                    <button id="showAllBtn" class="filter__button filter__button_active">Все задачи</button>
+                    <button id="showActiveBtn" class="filter__button">Текущие</button>
+                    <button id="showCompletedBtn" class="filter__button">Выполненные</button>
+                    <button id="clearCompletedBtn" class="filter__button">Очистить выполненные</button>
+                </div>
+            </section>
+           <section class="picture shen">
+                <img class="picture__img" src="shen.jpg">
+            </section>
+        </div>
+    </div>
+
+    <script>
+let board = [];
+let startBoard = [];
+let showingSolution = false;
+
+function newGame() {
+    showingSolution = false;
+    
+    let solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
+    
+    let nums = [1,2,3,4,5,6,7,8,9];
+    for(let i=0; i<9; i++) {
+        let j = Math.floor(Math.random() * nums.length);
+        nums.push(nums.splice(j, 1)[0]);
+    }
+    
+    board = [];
+    for(let i=0; i<81; i++) {
+        let row = Math.floor(i/9);
+        let col = i%9;
+        
+        if(!board[row]) board[row] = [];
+        
+        let num = nums[parseInt(solution[i]) - 1];
+        
+        if(Math.random() > 0.5) {
+            board[row][col] = num;
+        } else {
+            board[row][col] = 0;
+        }
+    }
+    
+    startBoard = JSON.parse(JSON.stringify(board));
+    
+    drawBoard();
+}
+
+function drawBoard() {
+    let html = '';
+    
+    for(let r=0; r<9; r++) {
+        html += '<tr class="sudoku__row">';
+        for(let c=0; c<9; c++) {
+            let val = board[r][c];
+            let start = startBoard[r][c];
+            
+            if(showingSolution) {
+ 
+                html += `<td class="sudoku__cell sudoku__cell_solution">${val}</td>`;
+            } else if(start != 0) {
+
+                html += `<td class="sudoku__cell sudoku__cell_fixed">${val}</td>`;
+            } else if(val == 0) {
+
+                html += `<td class="sudoku__cell"><input class="sudoku__input" oninput="cellChanged(${r},${c},this)" maxlength="1"></td>`;
+            } else {
+
+                html += `<td class="sudoku__cell sudoku__cell_user">${val}</td>`;
+            }
+        }
+        html += '</tr>';
+    }
+    
+    document.querySelector('.sudoku__body').innerHTML = html;
+}
+
+
+function cellChanged(row, col, input) {
+    let val = input.value ? parseInt(input.value) : 0;
+    board[row][col] = val;
+    clearColors();
+}
+
+
+function clearColors() {
+    showingSolution = false;
+    let cells = document.querySelectorAll('.sudoku__cell');
+    cells.forEach(cell => {
+        cell.classList.remove('sudoku__cell_error', 'sudoku__cell_correct');
+    });
+    document.querySelector('.sudoku__message').textContent = '';
+}
+
+
+function checkGame() {
+    clearColors();
+    let hasError = false;
+    
+
+    for(let r=0; r<9; r++) {
+        let seen = {};
+        for(let c=0; c<9; c++) {
+            let num = board[r][c];
+            if(num && seen[num]) {
+                markRow(r, 'error');
+                hasError = true;
+                console.log('Ошибка в строке', r+1);
+                break;
+            }
+            seen[num] = true;
+        }
+    }
+
+    for(let c=0; c<9; c++) {
+        let seen = {};
+        for(let r=0; r<9; r++) {
+            let num = board[r][c];
+            if(num && seen[num]) {
+                markCol(c, 'error');
+                hasError = true;
+                console.log('Ошибка в столбце', c+1);
+                break;
+            }
+            seen[num] = true;
+        }
+    }
+    
+
+    let allFilled = true;
+    for(let r=0; r<9; r++) {
+        for(let c=0; c<9; c++) {
+            if(board[r][c] == 0) allFilled = false;
+        }
+    }
+    
+    if(!hasError && allFilled) {
+        markAll('correct');
+        document.querySelector('.sudoku__message').textContent = 'Поздравляем! Все верно!';
+    } else if(hasError) {
+        document.querySelector('.sudoku__message').textContent = 'Найдены ошибки!';
+    } else {
+        document.querySelector('.sudoku__message').textContent = 'Ошибок нет, но не все заполнено';
+    }
+}
+
+
+function showSolution() {
+    let solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
+    let nums = [1,2,3,4,5,6,7,8,9];
+    
+    for(let i=0; i<9; i++) {
+        let j = Math.floor(Math.random() * nums.length);
+        nums.push(nums.splice(j, 1)[0]);
+    }
+    
+    for(let i=0; i<81; i++) {
+        let r = Math.floor(i/9);
+        let c = i%9;
+        board[r][c] = nums[parseInt(solution[i]) - 1];
+    }
+    
+    showingSolution = true;
+    drawBoard();
+    markAll('solution');
+    document.querySelector('.sudoku__message').textContent = 'Показано решение!';
+}
+
+
+function markRow(r, type) {
+    for(let c=0; c<9; c++) {
+        document.querySelectorAll('.sudoku__row')[r].children[c].classList.add('sudoku__cell_' + type);
+    }
+}
+
+function markCol(c, type) {
+    for(let r=0; r<9; r++) {
+        document.querySelectorAll('.sudoku__row')[r].children[c].classList.add('sudoku__cell_' + type);
+    }
+}
+
+function markAll(type) {
+    document.querySelectorAll('.sudoku__cell').forEach(cell => {
+        cell.classList.add('sudoku__cell_' + type);
+    });
+}
+
+document.querySelector('.sudoku__button_new').onclick = newGame;
+document.querySelector('.sudoku__button_check').onclick = checkGame;
+document.querySelector('.sudoku__button_solution').onclick = showSolution;
+
+newGame();
+       
+ function calendar(id, year, month) {
+            var Dlast = new Date(year, month + 1, 0).getDate(),
+                D = new Date(year, month, Dlast),
+                DNlast = new Date(D.getFullYear(), D.getMonth(), Dlast).getDay(),
+                DNfirst = new Date(D.getFullYear(), D.getMonth(), 1).getDay(),
+                calendar = '<tr>',
+                month = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+            if (DNfirst != 0) {
+                for (var i = 1; i < DNfirst; i++) calendar += '<td>';
+            } else {
+                for (var i = 0; i < 6; i++) calendar += '<td>';
+            }
+            for (var i = 1; i <= Dlast; i++) {
+                if (i == new Date().getDate() && D.getFullYear() == new Date().getFullYear() && D.getMonth() == new Date().getMonth()) {
+                    calendar += '<td class="today">' + i;
+                } else {
+                    calendar += '<td>' + i;
+                }
+                if (new Date(D.getFullYear(), D.getMonth(), i).getDay() == 0) {
+                    calendar += '<tr>';
+                }
+            }
+            for (var i = DNlast; i < 7; i++) calendar += '<td> ';
+            document.querySelector('#' + id + ' tbody').innerHTML = calendar;
+            document.querySelector('#' + id + ' thead td:nth-child(2)').innerHTML = month[D.getMonth()] + ' ' + D.getFullYear();
+            document.querySelector('#' + id + ' thead td:nth-child(2)').dataset.month = D.getMonth();
+            document.querySelector('#' + id + ' thead td:nth-child(2)').dataset.year = D.getFullYear();
+            if (document.querySelectorAll('#' + id + ' tbody tr').length < 6) {
+    
+                document.querySelector('#' + id + ' tbody').innerHTML += '<tr><td> <td> <td> <td> <td> <td> <td> ';
+            }
+        }
+        calendar("calendar", new Date().getFullYear(), new Date().getMonth());
+
+        document.querySelector('#calendar thead tr:nth-child(1) td:nth-child(1)').onclick = function () {
+            calendar("calendar", document.querySelector('#calendar thead td:nth-child(2)').dataset.year, parseFloat(document.querySelector('#calendar thead td:nth-child(2)').dataset.month) - 1);
+        }
+
+        document.querySelector('#calendar thead tr:nth-child(1) td:nth-child(3)').onclick = function () {
+            calendar("calendar", document.querySelector('#calendar thead td:nth-child(2)').dataset.year, parseFloat(document.querySelector('#calendar thead td:nth-child(2)').dataset.month) + 1);
+        }
+    </script>
+</body>
+</html>

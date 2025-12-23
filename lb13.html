@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todolist - Список дел</title>
+    <link rel="stylesheet" href="lb13.css">
+</head>
+
+<body class="page">
+    <h1 class="title">Список дел северного судьи</h1>
+
+
+    <div id="editModal" class="modal modal_hidden">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Редактировать дело</h3>
+                <button id="closeModalBtn" class="modal__close">&times;</button>
+            </div>
+            <div class="modal__body">
+                <input type="text" id="editTaskInput" placeholder="Введите текст дела" class="modal__input">
+            </div>
+            <div class="modal__footer">
+                <button id="saveEditBtn" class="list__item-change">Сохранить</button>
+                <button id="cancelEditBtn" class="list__item-change">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="row-1">
+            <section class="picture xiao">
+                <img class="picture__img" src="xiao.jpg">
+            </section>
+            <a href="lb14.html" class="filter__button filter__button-href">Дело для хоу</a>
+            <section class="calendar">
+                <div class="look-calendar">
+                    <table id="calendar">
+                        <thead>
+                            <tr>
+                                <td><b>‹</b>
+                                <td colspan="5">
+                                <td><b>›</b>
+                            <tr class="dn">
+                                <td>Пн
+                                <td>Вт
+                                <td>Ср
+                                <td>Чт
+                                <td>Пт
+                                <td>Сб
+                                <td>Вс
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="main">
+            <div class="list">
+                <div class="list__create">
+                    <input type="text" id="taskInput" placeholder="Введите новую задачу" class="task-input">
+                    <button id="addTaskBtn" class="list__create-add">Добавить дело</button>
+                </div>
+                <div class="stats">
+                    <div id="taskStats" class="stats__text">Задач: 0 (0 выполнено)</div>
+                    <div id="filterStatus" class="stats__text">Показаны все дела</div>
+                </div>
+
+
+                <div id="tasksContainer" class="tasks-container">
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <p>Нет дел.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row-3">
+            <section class="filter">
+                <div class="filter__buttons">
+                    <button id="showAllBtn" class="filter__button filter__button_active">Все дела</button>
+                    <button id="showActiveBtn" class="filter__button">Текущие</button>
+                    <button id="showCompletedBtn" class="filter__button">Выполненные</button>
+                    <button id="clearCompletedBtn" class="filter__button">Очистить выполненные</button>
+                </div>
+            </section>
+            <section class="picture shen">
+                <img class="picture__img" src="shen.jpg">
+            </section>
+        </div>
+    </div>
+
+    <script>
+        class Task {
+            constructor(id, title, done = false) {
+                this.id = id
+                this.title = title
+                this.done = done
+            }
+        }
+
+        class TodoList {
+            constructor() {
+                this.tasks = []
+                this.nextId = 1
+            }
+
+            add(title) {
+                this.tasks.push(new Task(this.nextId++, title, false))
+            }
+
+            get(id) {
+                return this.tasks.find(t => t.id === id)
+            }
+
+            remove(id) {
+                this.tasks = this.tasks.filter(t => t.id !== id)
+            }
+
+            getFiltered(done) {
+                return this.tasks.filter(t => t.done === done)
+            }
+
+            clearDone() {
+                this.tasks = this.tasks.filter(t => !t.done)
+            }
+
+            getStats() {
+                const done = this.tasks.filter(t => t.done).length
+                return {
+                    total: this.tasks.length,
+                    done: done,
+                    active: this.tasks.length - done
+                }
+            }
+        }
+
+        class TodoApp {
+            constructor() {
+                this.list = new TodoList()
+                this.filter = 'all'
+                this.editingId = null
+
+                this.input = document.getElementById('taskInput')
+                this.addBtn = document.getElementById('addTaskBtn')
+                this.tasksDiv = document.getElementById('tasksContainer')
+                this.emptyState = document.getElementById('emptyState')
+                this.stats = document.getElementById('taskStats')
+                this.filterStatus = document.getElementById('filterStatus')
+
+                this.allBtn = document.getElementById('showAllBtn')
+                this.activeBtn = document.getElementById('showActiveBtn')
+                this.doneBtn = document.getElementById('showCompletedBtn')
+                this.clearBtn = document.getElementById('clearCompletedBtn')
+
+                this.modal = document.getElementById('editModal')
+                this.editInput = document.getElementById('editTaskInput')
+                this.saveBtn = document.getElementById('saveEditBtn')
+                this.cancelBtn = document.getElementById('cancelEditBtn')
+                this.closeBtn = document.getElementById('closeModalBtn')
+
+                this.start()
+            }
+
+            start() {
+                this.addBtn.onclick = () => this.addTask()
+                this.input.onkeypress = (e) => {
+                    if (e.key === 'Enter') this.addTask()
+                }
+
+                this.allBtn.onclick = () => this.setFilter('all')
+                this.activeBtn.onclick = () => this.setFilter('active')
+                this.doneBtn.onclick = () => this.setFilter('done')
+                this.clearBtn.onclick = () => this.clearDoneTasks()
+
+                this.saveBtn.onclick = () => this.saveEdit()
+                this.cancelBtn.onclick = () => this.hideModal()
+                this.closeBtn.onclick = () => this.hideModal()
+
+                this.modal.onclick = (e) => {
+                    if (e.target === this.modal) this.hideModal()
+                }
+
+                this.load()
+                this.show()
+            }
+
+            addTask() {
+                const text = this.input.value.trim()
+                if (text) {
+                    this.list.add(text)
+                    this.input.value = ''
+                    this.input.focus()
+                    this.save()
+                    this.show()
+                }
+            }
+
+            setFilter(type) {
+                this.filter = type
+
+                this.allBtn.classList.remove('filter__button_active')
+                this.activeBtn.classList.remove('filter__button_active')
+                this.doneBtn.classList.remove('filter__button_active')
+
+                if (type === 'all') this.allBtn.classList.add('filter__button_active')
+                if (type === 'active') this.activeBtn.classList.add('filter__button_active')
+                if (type === 'done') this.doneBtn.classList.add('filter__button_active')
+
+                const statusText = {
+                    all: 'Показаны все задачи',
+                    active: 'Показаны текущие задачи',
+                    done: 'Показаны выполненные задачи'
+                }
+                this.filterStatus.textContent = statusText[type]
+
+                this.show()
+            }
+
+            clearDoneTasks() {
+                this.list.clearDone()
+                this.save()
+                this.show()
+            }
+
+            showEdit(id) {
+                const task = this.list.get(id)
+                if (!task) return
+
+                this.editingId = id
+                this.editInput.value = task.title
+                this.modal.classList.remove('modal_hidden')
+                this.editInput.focus()
+            }
+
+            hideModal() {
+                this.modal.classList.add('modal_hidden')
+                this.editingId = null
+                this.editInput.value = ''
+            }
+
+            saveEdit() {
+                if (!this.editingId) return
+
+                const task = this.list.get(this.editingId)
+                if (task) {
+                    const text = this.editInput.value.trim()
+                    if (text) {
+                        task.title = text
+                        this.save()
+                        this.show()
+                        this.hideModal()
+                    }
+                }
+            }
+
+            show() {
+                let tasksToShow
+                if (this.filter === 'active') {
+                    tasksToShow = this.list.getFiltered(false)
+                } else if (this.filter === 'done') {
+                    tasksToShow = this.list.getFiltered(true)
+                } else {
+                    tasksToShow = this.list.tasks
+                }
+
+                const s = this.list.getStats()
+                this.stats.textContent = `Задач: ${s.total} (${s.done} выполнено)`
+
+                if (tasksToShow.length === 0) {
+                    this.emptyState.style.display = 'block'
+                    this.tasksDiv.innerHTML = ''
+                    return
+                } else {
+                    this.emptyState.style.display = 'none'
+                }
+
+                this.tasksDiv.innerHTML = ''
+
+                tasksToShow.forEach(task => {
+                    const div = document.createElement('div')
+                    div.className = 'task-item'
+                    if (task.done) div.classList.add('completed')
+
+                    const check = document.createElement('input')
+                    check.type = 'checkbox'
+                    check.className = 'task-checkbox'
+                    check.checked = task.done
+                    check.onchange = () => {
+                        task.done = !task.done
+                        this.save()
+                        this.show()
+                    }
+
+                    const text = document.createElement('span')
+                    text.className = 'task-title'
+                    text.textContent = task.title
+
+                    const editBtn = document.createElement('button')
+                    editBtn.className = 'list__item-change edit'
+                    editBtn.textContent = 'Редактировать'
+                    editBtn.onclick = () => this.showEdit(task.id)
+
+                    const delBtn = document.createElement('button')
+                    delBtn.className = 'list__item-change delete'
+                    delBtn.textContent = 'Удалить'
+                    delBtn.onclick = () => {
+                        if (confirm('Удалить задачу?')) {
+                            this.list.remove(task.id)
+                            this.save()
+                            this.show()
+                        }
+                    }
+
+                    div.appendChild(check)
+                    div.appendChild(text)
+                    div.appendChild(editBtn)
+                    div.appendChild(delBtn)
+                    this.tasksDiv.appendChild(div)
+                })
+            }
+
+            save() {
+                localStorage.setItem('tasks', JSON.stringify(this.list.tasks))
+                localStorage.setItem('nextId', this.list.nextId.toString())
+            }
+
+            load() {
+                const savedTasks = localStorage.getItem('tasks')
+                const savedId = localStorage.getItem('nextId')
+
+                if (savedTasks) {
+                    this.list.tasks = JSON.parse(savedTasks)
+                }
+
+                if (savedId) {
+                    this.list.nextId = parseInt(savedId)
+                }
+            }
+        }
+
+
+        let app
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new TodoApp()
+
+            if (app.list.tasks.length === 0) {
+                app.list.add("Дело для господина хоу")
+                app.save()
+                app.show()
+            }
+        })
+
+
+        function calendar(id, year, month) {
+            var Dlast = new Date(year, month + 1, 0).getDate(),
+                D = new Date(year, month, Dlast),
+                DNlast = new Date(D.getFullYear(), D.getMonth(), Dlast).getDay(),
+                DNfirst = new Date(D.getFullYear(), D.getMonth(), 1).getDay(),
+                calendar = '<tr>',
+                month = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+            if (DNfirst != 0) {
+                for (var i = 1; i < DNfirst; i++) calendar += '<td>';
+            } else {
+                for (var i = 0; i < 6; i++) calendar += '<td>';
+            }
+            for (var i = 1; i <= Dlast; i++) {
+                if (i == new Date().getDate() && D.getFullYear() == new Date().getFullYear() && D.getMonth() == new Date().getMonth()) {
+                    calendar += '<td class="today">' + i;
+                } else {
+                    calendar += '<td>' + i;
+                }
+                if (new Date(D.getFullYear(), D.getMonth(), i).getDay() == 0) {
+                    calendar += '<tr>';
+                }
+            }
+            for (var i = DNlast; i < 7; i++) calendar += '<td> ';
+            document.querySelector('#' + id + ' tbody').innerHTML = calendar;
+            document.querySelector('#' + id + ' thead td:nth-child(2)').innerHTML = month[D.getMonth()] + ' ' + D.getFullYear();
+            document.querySelector('#' + id + ' thead td:nth-child(2)').dataset.month = D.getMonth();
+            document.querySelector('#' + id + ' thead td:nth-child(2)').dataset.year = D.getFullYear();
+            if (document.querySelectorAll('#' + id + ' tbody tr').length < 6) {
+                // чтобы при перелистывании месяцев не "подпрыгивала" вся страница, добавляется ряд пустых клеток. Итог: всегда 6 строк для цифр
+                document.querySelector('#' + id + ' tbody').innerHTML += '<tr><td> <td> <td> <td> <td> <td> <td> ';
+            }
+        }
+        calendar("calendar", new Date().getFullYear(), new Date().getMonth());
+        // переключатель минус месяц
+        document.querySelector('#calendar thead tr:nth-child(1) td:nth-child(1)').onclick = function () {
+            calendar("calendar", document.querySelector('#calendar thead td:nth-child(2)').dataset.year, parseFloat(document.querySelector('#calendar thead td:nth-child(2)').dataset.month) - 1);
+        }
+        // переключатель плюс месяц
+        document.querySelector('#calendar thead tr:nth-child(1) td:nth-child(3)').onclick = function () {
+            calendar("calendar", document.querySelector('#calendar thead td:nth-child(2)').dataset.year, parseFloat(document.querySelector('#calendar thead td:nth-child(2)').dataset.month) + 1);
+        }
+    </script>
+</body>
+
+</html>

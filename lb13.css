@@ -1,0 +1,814 @@
+@font-face {
+  font-family: 'Hachi Maru Pop';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hachimarupop/v23/HI_TiYoRLqpLrEiMAuO9Ysfz7rW1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Marck Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/marckscript/v22/nwpTtK2oNgBA3Or78gapdwuCzw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk5hkaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk_RkaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkxhjaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk0ZjaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0C4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjr0C4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1y4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1y4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgshZ1y4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 100;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHRiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 200;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLgHQiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLt_QiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLrPQiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLl_XiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLmbXiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLgHXiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLijXiA8.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 100;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbGmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 200;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZEbWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZEammT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v50/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtammT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/robotoflex/v30/NaNnepOXO_NexZs0b5QrzlOHb8wCikXpYqmZsWI-__OGbt8jZktqc2V3Zs0KvDLdBP8SBZtOs2IifRuUZQMsPJtUsR4DEK6cULNeUx9XgTnH37Ha_FIAp4Fm0PP1hw45DntW2x0wZGzhPmr1YNMYKYn9_1IQXGwJAiUJVUMdN5YUW4O8HtSoXjC1z3QSabshNFVe3e0O5j3ZjrZCu23Qd4G0EBysQNK-QKavMl1cKq3tHXtXi8mzLjaAQbE.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8sDE0Uw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8tdE0Uw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8tvE0Uw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8uDFEUw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8u6FEUw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8vdFEUw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWbBXyIfDnIV7nEt3KSJbVDV49rz8v0FEUw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-WYi1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-NYi1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-2Y-1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-4I-1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-h4-1UA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-ro-1UA.ttf) format('truetype');
+}
+.marck-script-regular {
+  font-family: "Marck Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+  border: none;
+  font-family: "Marck Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: large;
+}
+html {
+  background-image: url('digital-art-style-river-nature-landscape.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+}
+.title {
+  margin: auto;
+  margin-top: 20px;
+  display: block;
+  font-size: 30px;
+  width: max-content;
+  padding: 20px 80px;
+  border-radius: 20px;
+  background-color: rgba(203, 210, 217, 0.71);
+  text-align: center;
+}
+.content {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 120px;
+}
+.content .row-1,
+.content .row-3 {
+  width: 17%;
+}
+.content .main {
+  width: 60%;
+  background-color: rgba(203, 210, 217, 0.71);
+  border-radius: 20px;
+  padding: 30px 16px;
+}
+.shen {
+  margin-top: 20px;
+}
+.xiao {
+  margin-bottom: 20px;
+}
+.picture {
+  padding: 6px;
+  background-color: rgba(203, 210, 217, 0.088);
+  border-radius: 10px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+}
+.picture__img {
+  width: 100%;
+  border-radius: 10px;
+}
+.calendar .look-calendar {
+  width: 220px;
+  border: 1px solid #c0c0c0;
+  background-color: rgba(203, 210, 217, 0.71);
+  border-radius: 10px;
+  padding: 6px;
+  margin: 0 auto;
+}
+.calendar #calendar {
+  width: 100%;
+  line-height: 1.2em;
+  font-size: 15px;
+  text-align: center;
+  border-spacing: 4px;
+}
+.calendar #calendar tr.dn td {
+  font-size: 15px;
+  background-color: rgba(186, 199, 211, 0.71);
+}
+.calendar #calendar thead tr:last-child {
+  font-size: small;
+  color: #7d3d3d;
+}
+.calendar #calendar thead tr:nth-child(1) td:nth-child(2) {
+  color: #323232;
+}
+.calendar #calendar thead tr:nth-child(1) td:nth-child(1):hover,
+.calendar #calendar thead tr:nth-child(1) td:nth-child(3):hover {
+  cursor: pointer;
+}
+.calendar #calendar tbody td {
+  color: #2c567a;
+  background-color: rgba(203, 210, 217, 0.71);
+  border-radius: 3px;
+}
+.calendar #calendar tbody td:nth-child(n+6),
+.calendar #calendar tbody td.holiday {
+  color: #ad4545;
+}
+.calendar #calendar tbody td.today {
+  background: #c47575;
+  color: #fff;
+}
+.list__create {
+  margin-bottom: 20px;
+}
+.list__create .task-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.list__create .task-input-group .task-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.list__create .task-input-group .date-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.list__create .task-input-group .date-input-group .date-label {
+  font-size: 14px;
+  color: #7d3d3d;
+  white-space: nowrap;
+}
+.list__create .task-input-group .date-input-group .date-input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  font-size: 14px;
+  flex-grow: 1;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.list__create-add {
+  display: block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  background-color: rgba(203, 210, 217, 0.9);
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: auto;
+  width: 200px;
+}
+.list__create-add:hover {
+  background-color: rgba(210, 213, 231, 0.688);
+}
+.list__create-add:active {
+  background-color: rgba(210, 171, 187, 0.688);
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: rgba(226, 231, 235, 0.5);
+  border-radius: 8px;
+}
+.stats__text {
+  font-size: 14px;
+  color: #7d3d3d;
+}
+.tasks-container {
+  margin-top: 20px;
+}
+.task-input {
+  width: 100%;
+  background-color: rgba(226, 231, 235, 0.778);
+  border: 2px solid rgba(154, 106, 125, 0.688);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: rgba(226, 231, 235, 0.778);
+  border-radius: 10px;
+  border: 2px solid rgba(154, 106, 125, 0.688);
+  margin-bottom: 10px;
+}
+.task-item_completed {
+  opacity: 0.7;
+  background-color: rgba(210, 171, 187, 0.3);
+}
+.task-item__text {
+  flex-grow: 1;
+  margin: 0 15px;
+  font-size: 16px;
+  max-width: 40%;
+}
+.task-item__text_completed {
+  text-decoration: line-through;
+  color: #666;
+}
+.task-item__checkbox {
+  margin-right: 10px;
+  transform: scale(1.3);
+  cursor: pointer;
+}
+.task-item__date {
+  font-size: 14px;
+  color: #7d3d3d;
+  margin: 0 15px;
+  min-width: 120px;
+}
+.task-item__actions {
+  display: flex;
+  gap: 8px;
+}
+.button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  background-color: rgba(203, 210, 217, 0.9);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.button:hover {
+  background-color: rgba(210, 213, 231, 0.688);
+}
+.button:active {
+  background-color: rgba(210, 171, 187, 0.688);
+}
+.button_small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.button_secondary {
+  background-color: rgba(226, 231, 235, 0.9);
+}
+.button__icon {
+  font-size: 12px;
+}
+.button__text {
+  margin-left: 4px;
+}
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-style: italic;
+  background-color: rgba(226, 231, 235, 0.5);
+  border-radius: 10px;
+}
+.filter {
+  background-color: rgba(203, 210, 217, 0.71);
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter__button {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  background-color: rgba(203, 210, 217, 0.9);
+  cursor: pointer;
+}
+.filter__button-href {
+  background-color: rgba(203, 210, 217, 0.697);
+  width: 100%;
+  margin-bottom: 20px;
+  text-decoration: none;
+  font-size: large;
+  color: #2b0e0e;
+  text-align: center;
+}
+.filter__button:hover {
+  background-color: rgba(210, 213, 231, 0.688);
+}
+.filter__button:active {
+  background-color: rgba(210, 171, 187, 0.688);
+}
+.filter__button_active {
+  background-color: rgba(154, 106, 125, 0.688);
+  color: white;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal_hidden {
+  display: none;
+}
+.modal__content {
+  background-color: rgba(203, 210, 217, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  min-width: 400px;
+  border: 3px solid rgba(154, 106, 125, 0.688);
+}
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #7d3d3d;
+}
+.modal__input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  font-size: 16px;
+  margin-bottom: 15px;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.modal__footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.list__item-change {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  background-color: rgba(203, 210, 217, 0.9);
+  cursor: pointer;
+  font-size: 14px;
+}
+.list__item-change:hover {
+  background-color: rgba(210, 213, 231, 0.688);
+}
+.list__item-change:active {
+  background-color: rgba(210, 171, 187, 0.688);
+}
+.main .sudoku {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+.main .sudoku__title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+.main .sudoku__controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.main .sudoku__button {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid rgba(174, 134, 150, 0.688);
+  background-color: rgba(203, 210, 217, 0.9);
+  cursor: pointer;
+}
+.main .sudoku__button:hover {
+  background-color: rgba(210, 213, 231, 0.688);
+}
+.main .sudoku__button:active {
+  background-color: rgba(210, 171, 187, 0.688);
+}
+.main .sudoku__button_active {
+  background-color: rgba(154, 106, 125, 0.688);
+  color: white;
+}
+.main .sudoku__board-container {
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+.main .sudoku__board {
+  margin: 0 auto;
+  border-collapse: collapse;
+  border: 2px solid #8f5a5a;
+}
+.main .sudoku__cell {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #999;
+  text-align: center;
+  font-size: 20px;
+}
+.main .sudoku__cell_fixed {
+  background-color: rgba(203, 210, 217, 0.9);
+  color: #151345;
+}
+.main .sudoku__cell_user {
+  color: #2f3c6f;
+  background: #ffffff63;
+}
+.main .sudoku__cell_solution {
+  background: #72a487bc;
+  color: rgba(255, 255, 255, 0.642);
+  font-weight: bold;
+}
+.main .sudoku__cell_error {
+  background: rgba(231, 76, 60, 0.3) !important;
+}
+.main .sudoku__cell_correct {
+  background: rgba(241, 196, 15, 0.3) !important;
+}
+.main .sudoku__cell:nth-child(3n) {
+  border-right: 2px solid #8f5a5a;
+}
+.main .sudoku__row:nth-child(3n) {
+  border-bottom: 2px solid #8f5a5a;
+}
+.main .sudoku__input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 20px;
+  background: transparent;
+  color: #985a5a;
+}
+.main .sudoku__message {
+  text-align: center;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 4px;
+  min-height: 20px;
+}
